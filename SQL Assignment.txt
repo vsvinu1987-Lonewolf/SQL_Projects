@@ -1,0 +1,129 @@
+SHOW databases;
+USE company_data;
+CREATE TABLE employees_data (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    salary INT,
+    hire_date DATE
+);
+INSERT INTO employees_data (employee_id, name, department, salary, hire_date) VALUES
+(1, 'Alice Johnson', 'Engineering', 95000, '2020-01-15'),
+(2, 'Bob Smith', 'Marketing', 85000, '2021-03-10'),
+(3, 'Charlie Davis', 'Finance', 120000, '2019-11-01'),
+(4, 'Diana Prince', 'Sales', 92000, '2022-07-20'),
+(5, 'Fiona Gallagher', 'Finance', 82000, '2021-06-12'),
+(6, 'George Costanza', 'HR', 65000, '2019-04-23'),
+(7, 'Grace Lee', 'Marketing', 62000, '2023-01-15'),
+(8, 'Henry Ford', 'Engineering', 91000, '2022-08-14'),
+(9, 'Ian Wright', 'Operations', 115000, '2018-09-30'),
+(10, 'Julia Child', 'HR', 72000, '2020-11-11'),
+(11, 'Kevin Hart', 'Sales', 58000, '2023-05-01'),
+(12, 'Liam Neeson', 'Engineering', 88000, '2023-11-05');
+Explanation: "First, we need to set up our environment. We start by checking our available databases and selecting company_data as our active workspace. Next, we use the CREATE TABLE command to build the structure of our employees_data table, defining our columns like employee_id, name, department, and salary. Finally, we populate this new table using the INSERT INTO command, loading it with 12 sample employee records so we have data to query against."
+Task 1:
+MySQL  localhost:33060+ ssl  company_data  SQL > SELECT * FROM employees_data WHERE department = 'Marketing';
++-------------+-----------+------------+--------+------------+
+| employee_id | name      | department | salary | hire_date  |
++-------------+-----------+------------+--------+------------+
+|           2 | Bob Smith | Marketing  |  85000 | 2021-03-10 |
+|           7 | Grace Lee | Marketing  |  62000 | 2023-01-15 |
++-------------+-----------+------------+--------+------------+
+2 rows in set (0.0018 sec)
+Explanation: Marketing Employees Explanation: "In our first query, SELECT * FROM employees_data WHERE department = 'Marketing';, we are pulling every column (*) from the table, but restricting the output. The WHERE clause filters the data to only show employees in the Marketing department, returning the records for Bob Smith and Grace Lee."
+
+ MySQL  localhost:33060+ ssl  company_data  SQL > SELECT name, department, salary FROM employees WHERE salary > 90000;
++---------------+-------------+--------+
+| name          | department  | salary |
++---------------+-------------+--------+
+| Alice Johnson | Engineering |  95000 |
+| Charlie Davis | Finance     | 120000 |
+| Diana Prince  | Sales       |  92000 |
+| Henry Ford    | Engineering |  91000 |
+| Ian Wright    | Operations  | 115000 |
++---------------+-------------+--------+
+5 rows in set (0.0016 sec)
+Explanation: "Next, we look at high earners with SELECT name, department, salary FROM employees WHERE salary > 90000;. Instead of pulling all data, we only ask for specific columns. We filter the results to only show the 5 employees earning strictly more than $90,000."
+MySQL  localhost:33060+ ssl  company_data  SQL > SELECT * FROM employees WHERE department IN ('Sales', 'Finance');
++-------------+-----------------+------------+--------+------------+
+| employee_id | name            | department | salary | hire_date  |
++-------------+-----------------+------------+--------+------------+
+|           3 | Charlie Davis   | Finance    | 120000 | 2019-11-01 |
+|           4 | Diana Prince    | Sales      |  92000 | 2022-07-20 |
+|           5 | Fiona Gallagher | Finance    |  82000 | 2021-06-12 |
+|          11 | Kevin Hart      | Sales      |  58000 | 2023-05-01 |
++-------------+-----------------+------------+--------+------------+
+4 rows in set (0.0011 sec)
+Explanation: "To find employees across specific departments, we use SELECT * FROM employees WHERE department IN ('Sales', 'Finance');. The IN operator is a highly efficient way to find anyone working in either Sales or Finance, returning our 4 relevant employees without needing multiple OR statements."
+Task 2: 
+ MySQL  localhost:33060+ ssl  company_data  SQL > SELECT * FROM employees ORDER BY salary DESC LIMIT 5;
++-------------+---------------+-------------+--------+------------+
+| employee_id | name          | department  | salary | hire_date  |
++-------------+---------------+-------------+--------+------------+
+|           3 | Charlie Davis | Finance     | 120000 | 2019-11-01 |
+|           9 | Ian Wright    | Operations  | 115000 | 2018-09-30 |
+|           1 | Alice Johnson | Engineering |  95000 | 2020-01-15 |
+|           4 | Diana Prince  | Sales       |  92000 | 2022-07-20 |
+|           8 | Henry Ford    | Engineering |  91000 | 2022-08-14 |
++-------------+---------------+-------------+--------+------------+
+5 rows in set (0.0015 sec)
+Explanation: "To find our top earners, we run SELECT * FROM employees ORDER BY salary DESC LIMIT 5;. We sort the entire table by salary in descending order (DESC) so the highest values are at the top, and then use LIMIT 5 to cut off the list after the top 5 highest-paid individuals."
+ MySQL  localhost:33060+ ssl  company_data  SQL > SELECT * FROM employees WHERE department = 'Engineering' ORDER BY hire_date DESC LIMIT 3;
++-------------+---------------+-------------+--------+------------+
+| employee_id | name          | department  | salary | hire_date  |
++-------------+---------------+-------------+--------+------------+
+|          12 | Liam Neeson   | Engineering |  88000 | 2023-11-05 |
+|           8 | Henry Ford    | Engineering |  91000 | 2022-08-14 |
+|           1 | Alice Johnson | Engineering |  95000 | 2020-01-15 |
++-------------+---------------+-------------+--------+------------+
+3 rows in set (0.0015 sec)
+Explanation: "Here, we want the most recent hires in a specific department using SELECT * FROM employees WHERE department = 'Engineering' ORDER BY hire_date DESC LIMIT 3;. We first filter for the Engineering department, then sort the hire dates descending to put the newest dates at the top, and limit to 3 to find our three most recent hires."
+
+ MySQL  localhost:33060+ ssl  company_data  SQL > SELECT * FROM employees WHERE salary > 70000 AND department != 'HR' ORDER BY hire_date ASC LIMIT 1;
++-------------+------------+------------+--------+------------+
+| employee_id | name       | department | salary | hire_date  |
++-------------+------------+------------+--------+------------+
+|           9 | Ian Wright | Operations | 115000 | 2018-09-30 |
++-------------+------------+------------+--------+------------+
+1 row in set (0.0011 sec)
+Explanation: "This query combines multiple conditions: SELECT * FROM employees WHERE salary > 70000 AND department != 'HR' ORDER BY hire_date ASC LIMIT 1;. We filter for salaries over 70,000 AND ensure they are not in the HR department. By sorting hire dates ascending (ASC), the oldest dates rise to the top, and limiting to 1 isolates Ian Wright, the most senior employee fitting these exact criteria."
+
+ MySQL  localhost:33060+ ssl  company_data  SQL > SELECT
+                                               ->     name,
+                                               ->     salary,
+                                               ->     ROUND(salary / 12.0, 2) AS monthly_pay
+                                               -> FROM employees
+                                               -> WHERE salary > 60000;
++-----------------+--------+-------------+
+| name            | salary | monthly_pay |
++-----------------+--------+-------------+
+| Alice Johnson   |  95000 |     7916.67 |
+| Bob Smith       |  85000 |     7083.33 |
+| Charlie Davis   | 120000 |    10000.00 |
+| Diana Prince    |  92000 |     7666.67 |
+| Fiona Gallagher |  82000 |     6833.33 |
+| George Costanza |  65000 |     5416.67 |
+| Grace Lee       |  62000 |     5166.67 |
+| Henry Ford      |  91000 |     7583.33 |
+| Ian Wright      | 115000 |     9583.33 |
+| Julia Child     |  72000 |     6000.00 |
+| Liam Neeson     |  88000 |     7333.33 |
++-----------------+--------+-------------+
+11 rows in set (0.0012 sec)
+Explanation: "Notice the -> prompts here; this shows the query being cleanly typed across multiple lines for readability. We use ROUND(salary / 12.0, 2) AS monthly_pay to divide the annual salary by 12 and keep two decimal places. The AS keyword renames this newly calculated column to monthly_pay for the final output, which we filter to show only those earning over $60,000."
+ MySQL  localhost:33060+ ssl  company_data  SQL > SELECT
+                                               ->     name AS employee_name,
+                                               ->     salary AS annual_salary,
+                                               ->     ROUND(salary / 12.0, 2) AS monthly_salary
+                                               -> FROM employees
+                                               -> WHERE department = 'Finance'
+                                               -> ORDER BY salary DESC;
++-----------------+---------------+----------------+
+| employee_name   | annual_salary | monthly_salary |
++-----------------+---------------+----------------+
+| Charlie Davis   |        120000 |       10000.00 |
+| Fiona Gallagher |         82000 |        6833.33 |
++-----------------+---------------+----------------+
+2 rows in set (0.0015 sec)
+Explanation: "Finally, we create a clean, presentation-ready report specifically for the Finance team. We use aliases to rename existing columns for better readability (name AS employee_name, salary AS annual_salary), calculate the monthly salary, filter just for Finance, and order the output from highest to lowest salary. This gives us a perfectly formatted 2-person report."
+ 
